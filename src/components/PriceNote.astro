@@ -1,0 +1,40 @@
+---
+// #price — «З чого складається ціна»: readable notes to the prices (W-R007, W-I009; facts W-F006, W-F007, W-F003).
+---
+<section id="price" class="price" data-rec="W-R007" aria-labelledby="price-title">
+  <div class="container price__grid">
+    <h2 id="price-title" class="h2 price__title">З чого складається ціна</h2>
+    <ol class="price__list">
+      <li>
+        <h3>Ціна — за проєкт на фото</h3>
+        <p>Підсумкова вартість вашого проєкту залежить від розмірів, матеріалів і комплектації.</p>
+      </li>
+      <li>
+        <h3>Ваш розрахунок — за фото й розмірами</h3>
+        <p>Надсилаєте фото й побажання — даємо орієнтир. Далі — замір, погодження проєкту й договір.</p>
+      </li>
+      <li>
+        <h3>Техніка — окремо</h3>
+        <p>Kumtel, Hibsan та іншу техніку підбираємо окремо, у ціни меблів вона не входить. Доставку теж уточнюємо окремо.</p>
+      </li>
+    </ol>
+    <p class="price__foot">У двох прикладах наповнення гардеробних ціни немає: їх рахуємо індивідуально.</p>
+  </div>
+</section>
+
+<style>
+  .price { background: var(--color-sand); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
+  .price__grid { display: grid; gap: var(--space-4); }
+  .price__title { margin: 0; }
+  .price__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); counter-reset: n; }
+  .price__list li { display: grid; gap: .5rem; padding-top: var(--space-2); border-top: 1.5px solid var(--color-pine); }
+  .price__list h3 { margin: 0; font: 700 var(--step-h3)/1.2 var(--font-display); letter-spacing: -0.01em; }
+  .price__list p { margin: 0; font-size: var(--step-body); color: var(--color-pine); max-width: 40ch; }
+  .price__foot { margin: 0; font-size: var(--step-body); color: var(--color-muted); }
+  @media (min-width: 1024px) {
+    .price__foot { grid-column: 4 / -1; }
+    .price__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .price__title { grid-column: 1 / span 3; }
+    .price__list { grid-column: 4 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  }
+</style>

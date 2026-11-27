@@ -1,0 +1,59 @@
+---
+// #top — first screen on the pine field: H1, one sentence, WhatsApp, two facts, phone, «Шкала цін» (W-R001).
+import Button from "./Button.astro";
+import PriceScale from "./PriceScale.astro";
+import { PHONE_DISPLAY, TEL, WA_GENERAL, NBSP } from "../data/site";
+---
+<section id="top" class="hero" data-rec="W-R001,G-R001,M-R001" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <h1 id="hero-title" class="hero__title">Меблі на замовлення в Тбілісі та <span class="nw">Батумі —</span> <span class="nw">з цінами</span> готових проєктів</h1>
+    <div class="hero__aside">
+      <p class="hero__lead">Кухні, шафи, гардеробні й передпокої за вашими розмірами. Власне виробництво в{NBSP}Батумі.</p>
+      <Button href={WA_GENERAL} on="dark" icon="whatsapp" class="hero__cta">Надіслати фото й розміри у{NBSP}WhatsApp</Button>
+      <dl class="hero__facts">
+        <div><dt><span class="fig">36{NBSP}міс.</span></dt><dd>гарантія за договором</dd></div>
+        <div><dt><span class="fig">до{NBSP}28</span></dt><dd>робочих днів виготовлення</dd></div>
+      </dl>
+      <p class="hero__call">або подзвоніть <a href={TEL}>{PHONE_DISPLAY}</a></p>
+    </div>
+    <div class="hero__scale">
+      <PriceScale />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { background: var(--color-pine); color: var(--color-cream); --color-focus: var(--color-peach); padding-top: var(--space-3); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .hero__title {
+    margin: 0; font: 700 var(--step-h1)/var(--lh-tight) var(--font-display);
+    letter-spacing: -0.02em; font-variation-settings: "FLAR" 30; max-width: 18ch;
+  }
+  .nw { white-space: nowrap; }
+  .hero__aside { display: grid; gap: var(--space-2); align-content: end; }
+  .hero__lead { margin: 0; font-size: var(--step-body); line-height: 1.5; color: var(--color-cream); max-width: 38ch; }
+  .hero__facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin: var(--space-1) 0 0; }
+  .hero__facts div { display: grid; gap: .125rem; }
+  .hero__facts dt { margin: 0; }
+  .hero__facts dd { margin: 0; font-size: var(--step-small); line-height: 1.35; color: var(--color-muted-dark); }
+  .fig { font: 700 var(--step-figure)/1 var(--font-display); color: var(--color-peach); font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.01em; white-space: nowrap; }
+  .hero__call { display: none; margin: 0; font-size: var(--step-small); color: var(--color-muted-dark); }
+  .hero__call a { color: var(--color-cream); font: 600 1.0625rem/1 var(--font-display); text-underline-offset: .25em; text-decoration-thickness: 1px; white-space: nowrap; margin-left: .25rem; }
+  .hero__call a:hover { text-decoration-thickness: 2px; }
+  .hero__scale { margin-top: var(--space-1); }
+  @media (max-width: 767px) { .hero__grid { gap: var(--space-2); } .hero__facts { margin: 0; } .hero__lead { max-width: 34ch; } }
+
+  @media (min-width: 768px) {
+    .hero { padding-top: var(--space-5); }
+    .hero__call { display: block; }
+    .hero__title { max-width: 16ch; }
+  }
+  @media (min-width: 1024px) {
+    .hero { padding-top: var(--space-4); }
+    .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--space-5); }
+    .hero__title { grid-column: 1 / span 8; align-self: end; max-width: none; padding-right: var(--space-4); }
+    .hero__aside { grid-column: 9 / span 4; }
+    .hero__scale { grid-column: 1 / -1; margin-top: 0; }
+    .hero__aside :global(.hero__cta) { justify-self: start; }
+  }
+</style>

@@ -1,0 +1,162 @@
+---
+// Header: pine over the first screen, cream and sticky after it (class set by src/scripts/header.ts).
+// 1024+: 4 anchors, phone as text, labelled WhatsApp (W-R004). <1024: logo, WhatsApp icon, menu.
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import Button from "./Button.astro";
+import { PHONE_DISPLAY, TEL, WA_GENERAL } from "../data/site";
+
+const nav = [
+  { href: "#projects", label: "Проєкти й ціни" },
+  { href: "#process", label: "Як працюємо" },
+  { href: "#production", label: "Виробництво" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-header>
+  <div class="container site-header__row">
+    <span class="site-header__logo site-header__logo--light"><Logo tone="light" /></span>
+    <span class="site-header__logo site-header__logo--dark" aria-hidden="true"><Logo tone="dark" /></span>
+
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions" data-rec="W-R004">
+      <a class="site-header__phone" href={TEL}>{PHONE_DISPLAY}</a>
+      <a class="site-header__wa" href={WA_GENERAL} target="_blank" rel="noopener">
+        <Icon name="whatsapp" />
+        <span class="site-header__wa-text">WhatsApp</span>
+      </a>
+      <button class="site-header__menu" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+        <Icon name="menu" />
+        <span>Меню</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+    <div class="mobile-menu__top container">
+      <Logo tone="light" />
+      <button class="mobile-menu__close" type="button" data-menu-close>
+        <Icon name="close" />
+        <span>Закрити</span>
+      </button>
+    </div>
+    <nav class="container" aria-label="Розділи сторінки">
+      <ul class="mobile-menu__list">
+        {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="container mobile-menu__cta">
+      <Button href={WA_GENERAL} on="dark" icon="whatsapp" full>Написати у WhatsApp</Button>
+      <Button href={TEL} variant="outline" on="dark" icon="phone" full>Подзвонити {PHONE_DISPLAY}</Button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-pine); color: var(--color-cream);
+    --color-focus: var(--color-peach);
+  }
+  .site-header__row { display: flex; align-items: center; gap: var(--space-3); height: var(--header-h); }
+  .site-header__logo--dark { display: none; }
+  .site-nav { margin-left: auto; display: none; }
+  .site-nav ul { display: flex; gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+  .site-nav a, .site-header__phone {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-size: var(--step-small); font-weight: 600; text-decoration: none;
+    text-underline-offset: .3em; text-decoration-thickness: 1.5px;
+  }
+  .site-nav a:hover, .site-header__phone:hover { text-decoration: underline; }
+  .site-header__actions { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; }
+  .site-header__phone { display: none; font-family: var(--font-display); font-size: 1.0625rem; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .site-header__wa, .site-header__menu {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-width: 44px; min-height: 44px; padding: .5rem .75rem; border-radius: var(--radius);
+    font: 600 var(--step-small)/1 var(--font-body); text-decoration: none; cursor: pointer;
+    border: 1.5px solid currentColor; background: transparent; color: inherit;
+  }
+  .site-header__wa { background: var(--color-cream); color: var(--color-pine); border-color: var(--color-cream); }
+  .site-header__wa-text { display: none; }
+  .site-header__wa:hover, .site-header__menu:hover { opacity: .88; }
+  :global(html:not(.js)) .site-header__menu { display: none; }
+
+  @media (min-width: 1024px) {
+    .site-nav { display: block; }
+    .site-header__actions { margin-left: var(--space-3); gap: var(--space-3); }
+    .site-header__phone { display: inline-flex; }
+    .site-header__wa { padding-inline: 1rem; }
+    .site-header__wa-text { display: inline; }
+    .site-header__menu { display: none !important; }
+  }
+
+  /* After the first screen: cream bar with a hairline and one soft shadow (concept §8.3). */
+  .site-header.is-solid { background: var(--color-cream); color: var(--color-pine); box-shadow: 0 1px 0 var(--color-line), 0 6px 20px var(--color-shadow); --color-focus: var(--color-pine); }
+  .site-header.is-solid .site-header__logo--light { display: none; }
+  .site-header.is-solid .site-header__logo--dark { display: inline-flex; }
+  .site-header.is-solid .site-header__wa { background: var(--color-pine); color: var(--color-cream); border-color: var(--color-pine); }
+  @media (min-width: 1024px) { .site-header.is-solid { --header-h: 64px; } }
+
+  /* Mobile menu: full-screen pine sheet. */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 60; overflow-y: auto;
+    background: var(--color-pine); color: var(--color-cream);
+    display: flex; flex-direction: column; gap: var(--space-4); padding-bottom: var(--space-4);
+    animation: menu-in 220ms var(--ease-out);
+  }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu__top { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .mobile-menu__close { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem .75rem; border: 1.5px solid var(--color-cream); border-radius: var(--radius); background: transparent; color: inherit; font: 600 var(--step-small)/1 var(--font-body); cursor: pointer; }
+  .mobile-menu__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-line-dark); }
+  .mobile-menu__list a { display: flex; align-items: center; min-height: 64px; border-bottom: 1px solid var(--color-line-dark); font: 700 var(--step-h3)/1.1 var(--font-display); text-decoration: none; }
+  .mobile-menu__list a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .mobile-menu__cta { display: grid; gap: var(--space-2); margin-top: auto; }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .mobile-menu { animation: none; } }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const hero = document.getElementById("top");
+  if (header && hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => header.classList.toggle("is-solid", !e.isIntersecting), {
+      rootMargin: "-80px 0px 0px 0px",
+    }).observe(hero);
+  }
+
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+  const closeBtn = document.querySelector<HTMLButtonElement>("[data-menu-close]");
+  if (menu && openBtn && closeBtn) {
+    const focusables = () => Array.from(menu.querySelectorAll<HTMLElement>("a[href], button"));
+    const close = (restore = true) => {
+      menu.hidden = true;
+      openBtn.setAttribute("aria-expanded", "false");
+      document.documentElement.style.overflow = "";
+      if (restore) openBtn.focus();
+    };
+    const open = () => {
+      menu.hidden = false;
+      openBtn.setAttribute("aria-expanded", "true");
+      document.documentElement.style.overflow = "hidden";
+      closeBtn.focus();
+    };
+    openBtn.addEventListener("click", open);
+    closeBtn.addEventListener("click", () => close());
+    menu.querySelectorAll("a[href^=\"#\"]").forEach((a) => a.addEventListener("click", () => close(false)));
+    menu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { close(); return; }
+      if (e.key !== "Tab") return;
+      const f = focusables();
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (m) => { if (m.matches && !menu.hidden) close(false); });
+  }
+</script>

@@ -1,0 +1,79 @@
+---
+// #contacts — «Де ми і як зв'язатися»: phone as a headline, WhatsApp, address, maps (W-R003), socials (W-R002).
+import Button from "./Button.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { PHONE_DISPLAY, TEL, WA_GENERAL, MAPS, SOCIALS, FUTURE_NOTE } from "../data/site";
+---
+<section id="contacts" class="contacts" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <div class="contacts__main">
+      <h2 id="contacts-title" class="h2">Де ми і як зв’язатися</h2>
+      <a class="contacts__phone" href={TEL}>{PHONE_DISPLAY}</a>
+      <div class="contacts__cta">
+        <Button href={WA_GENERAL} icon="whatsapp">Надіслати фото й розміри у WhatsApp</Button>
+        <Button href={TEL} variant="outline" icon="phone">Подзвонити</Button>
+      </div>
+    </div>
+
+    <dl class="contacts__info" data-rec="W-R003">
+      <div>
+        <dt>Замір і монтаж</dt>
+        <dd>Тбілісі та Батумі</dd>
+      </div>
+      <div>
+        <dt>Виробництво</dt>
+        <dd>Батумі, вул. Михаїла Лермонтова, 133. Візит — за попередньою домовленістю.</dd>
+      </div>
+      <div>
+        <dt>На картах</dt>
+        <dd class="contacts__links">
+          <a href={MAPS.google} target="_blank" rel="noopener"><Icon name="pin" size={18} />Google Maps</a>
+          <a href={MAPS.yandex} target="_blank" rel="noopener"><Icon name="pin" size={18} />Яндекс Карти</a>
+        </dd>
+      </div>
+      <div>
+        <dt>Соцмережі</dt>
+        <dd class="contacts__links" data-rec="W-R002,M-R002">
+          <a href={SOCIALS.instagram} target="_blank" rel="noopener">Instagram</a>
+          <a href={SOCIALS.facebook} target="_blank" rel="noopener">Facebook</a>
+        </dd>
+      </div>
+      <div>
+        <dt>Скоро на сайті</dt>
+        <dd class="contacts__links">
+          <FutureLink note={FUTURE_NOTE}>Відгуки клієнтів</FutureLink>
+          <FutureLink note={FUTURE_NOTE}>Онлайн-розрахунок</FutureLink>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .contacts { background: var(--color-cream); padding-block: var(--section-y); }
+  .contacts__grid { display: grid; gap: var(--space-5); }
+  .contacts__main { display: grid; gap: var(--space-3); align-content: start; }
+  .contacts__main .h2 { margin: 0; }
+  .contacts__phone {
+    font: 700 clamp(2rem, 1.2rem + 4.2vw, 4.25rem)/1 var(--font-display); letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums lining-nums; text-decoration: none; white-space: nowrap;
+    font-variation-settings: "FLAR" 30; justify-self: start;
+  }
+  .contacts__phone:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+  .contacts__cta { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .contacts__info { margin: 0; display: grid; gap: var(--space-3); }
+  .contacts__info div { display: grid; gap: .25rem; padding-top: var(--space-2); border-top: 1.5px solid var(--color-line); }
+  .contacts__info dt { font-size: var(--step-small); color: var(--color-muted); }
+  .contacts__info dd { margin: 0; font-size: var(--step-body); }
+  .contacts__links { display: flex; flex-wrap: wrap; gap: .25rem var(--space-3); }
+  .contacts__links a { display: inline-flex; align-items: center; gap: .375rem; min-height: 44px; font-weight: 600; text-underline-offset: .3em; text-decoration-thickness: 1.5px; }
+  .contacts__links a:hover { text-decoration-thickness: 2.5px; }
+  .contacts__links :global(.future-link) { min-height: 44px; color: var(--color-muted); }
+  @media (max-width: 767px) { .contacts__cta :global(.btn) { width: 100%; } }
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .contacts__main { grid-column: 1 / span 7; }
+    .contacts__info { grid-column: 9 / -1; }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+// One button look for WhatsApp everywhere; outline variant for the call. Real links only (wa.me / tel:).
+import Icon from "./Icon.astro";
+interface Props {
+  href: string;
+  variant?: "solid" | "outline";
+  on?: "light" | "dark";
+  icon?: "whatsapp" | "phone";
+  full?: boolean;
+  rec?: string;
+  class?: string;
+  label?: string;
+}
+const { href, variant = "solid", on = "light", icon, full = false, rec, class: cls, label } = Astro.props;
+const external = href.startsWith("http");
+---
+<a
+  class:list={["btn", `btn--${variant}`, `btn--on-${on}`, { "btn--full": full }, cls]}
+  href={href}
+  data-rec={rec}
+  aria-label={label}
+  {...(external ? { target: "_blank", rel: "noopener" } : {})}
+>
+  {icon && <Icon name={icon} />}
+  <span><slot /></span>
+</a>
+
+<style>
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .625rem;
+    min-height: var(--tap); padding: .75rem 1.375rem; border-radius: var(--radius);
+    font-family: var(--font-body); font-weight: 600; font-size: var(--step-body); line-height: 1.2;
+    text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
+    transition: transform 120ms var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn--full { width: 100%; }
+  .btn :global(.icon) { flex: none; }
+  /* on light (cream/sand) */
+  .btn--solid.btn--on-light { background: var(--color-pine); color: var(--color-cream); }
+  .btn--outline.btn--on-light { border-color: var(--color-pine); color: var(--color-pine); background: transparent; }
+  /* on dark (pine) */
+  .btn--solid.btn--on-dark { background: var(--color-cream); color: var(--color-pine); }
+  .btn--outline.btn--on-dark { border-color: var(--color-cream); color: var(--color-cream); background: transparent; }
+  .btn--on-dark { --color-focus: var(--color-peach); }
+  .btn:hover { opacity: .88; }
+  .btn--outline.btn--on-light:hover { background: var(--color-pine); color: var(--color-cream); opacity: 1; }
+  .btn--outline.btn--on-dark:hover { background: var(--color-cream); color: var(--color-pine); opacity: 1; }
+  .btn:active { transform: scale(.98); }
+  .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }
+  @media (max-width: 767px) { .btn { min-height: 56px; } }
+  @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+</style>

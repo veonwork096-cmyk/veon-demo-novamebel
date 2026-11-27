@@ -1,0 +1,22 @@
+---
+// NOVA mebel logo: the line cabinet from the client's favicon.svg (W-F015) + the wordmark. Links to the top of the page.
+interface Props { tone?: "light" | "dark"; }
+const { tone = "light" } = Astro.props;
+---
+<a class:list={["logo", `logo--${tone}`]} href="#top" aria-label="NOVA mebel — на початок сторінки">
+  <svg class="logo__mark" viewBox="80 260 352 214" width="44" height="27" aria-hidden="true" focusable="false">
+    <path d="M95 273h322v147H95zM256 273v126M95 399h322M220 316v43M292 316v43M127 420l-16 39h25l16-39M385 420l16 39h-25l-16-39" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <span class="logo__word"><span class="logo__nova">NOVA</span><span class="logo__mebel">mebel</span></span>
+</a>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: .625rem; text-decoration: none; min-height: 44px; border-radius: var(--radius); }
+  .logo--light { color: var(--color-cream); }
+  .logo--dark { color: var(--color-pine); }
+  .logo__mark { width: 40px; height: auto; flex: none; }
+  .logo__word { display: flex; flex-direction: column; line-height: .9; font-family: var(--font-display); }
+  .logo__nova { font-weight: 700; font-size: 1.125rem; letter-spacing: .04em; }
+  .logo__mebel { font-weight: 600; font-size: .8125rem; letter-spacing: .06em; }
+  .logo--light .logo__nova, .logo--light .logo__mebel { color: var(--color-peach); }
+</style>

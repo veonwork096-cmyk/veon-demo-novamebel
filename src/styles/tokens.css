@@ -1,0 +1,80 @@
+/* Hallmark · shape: price-scale hero + projects-as-page · genre: editorial · theme: custom · job: hire · idea: "Ціна на виду — кожна готова кухня й шафа NOVA стоїть на сторінці зі своєю справжньою ціною" · vibe: "фірмова хвоя, чесні ціни, свої роботи"
+ * paper: #FFF9EF / #143C32 · accent: #E8A383 · display: Commissioner · body: Wix Madefor Text · hero: H1 на хвої + WhatsApp + шкала з 10 реальних проєктів, висота = ціна · nav: 4 якорі + номер + WhatsApp · footer: глибока хвоя з контактами й картами · imagery: client photos · signature: «Шкала цін»
+ * axes: dark/grotesk-sans/warm (hero), light (projects) · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E (imagery is phone photos of varying light), answered with one 4:5 crop, a sand placeholder colour and no filters */
+/* Hallmark · answered F4 · .btn--solid.btn--on-light and .btn--solid.btn--on-dark are one recipe inverted; one main WhatsApp button, inverted for the pine and cream fields (concept.md §8.12) */
+/* Hallmark · answered F17 · li.bar is one of 10 price-scale columns, about 122px at 1440; the signature «Шкала цін» is ten narrow columns by design; price and label stay readable */
+/* Hallmark · answered F25 · hidden at 375 only: 4 extra scale columns (prices 3 500, 5 900, 8 800, 15 800 ₾), the labels under the columns and the hero line «або подзвоніть»; the phone scale keeps 6 columns (concept.md §5), the call is in the fixed bar «Подзвонити» */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md), filled from design/concept.md §8.13. */
+
+/* Fonts: self-hosted (public/fonts), OFL 1.1. Commissioner and Wix Madefor Text have no ₾ (U+20BE),
+   so the lari sign comes from a 1-glyph Inter subset ("Lari"), listed right after the brand face. */
+@font-face { font-family: "Commissioner"; src: url("../assets/fonts/commissioner-cyrillic-flar-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Commissioner"; src: url("../assets/fonts/commissioner-latin-flar-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Wix Madefor Text"; src: url("../assets/fonts/wix-madefor-text-cyrillic-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Wix Madefor Text"; src: url("../assets/fonts/wix-madefor-text-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Wix Madefor Text"; src: url("../assets/fonts/wix-madefor-text-cyrillic-600-normal.woff2") format("woff2"); font-weight: 600 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Wix Madefor Text"; src: url("../assets/fonts/wix-madefor-text-latin-600-normal.woff2") format("woff2"); font-weight: 600 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Lari"; src: url("../assets/fonts/lari-inter-600.woff2") format("woff2"); font-weight: 400 600; font-display: swap; unicode-range: U+20BE; }
+@font-face { font-family: "Lari"; src: url("../assets/fonts/lari-inter-700.woff2") format("woff2"); font-weight: 700 900; font-display: swap; unicode-range: U+20BE; }
+/* Metric fallbacks (ascent/descent from the font files) — less layout shift while the brand faces load. */
+@font-face { font-family: "Commissioner Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"); size-adjust: 102%; ascent-override: 99.7%; descent-override: 20.2%; line-gap-override: 0%; }
+@font-face { font-family: "Wix Madefor Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"); size-adjust: 105%; ascent-override: 96%; descent-override: 24%; line-gap-override: 0%; }
+
+:root {
+  /* Colour — concept.md §8.3 (brand favicon W-F014). */
+  --color-pine: #143C32;        /* primary: hero field, text on cream, buttons */
+  --color-pine-deep: #0E2C24;   /* production, footer */
+  --color-cream: #FFF9EF;       /* page background, text on pine */
+  --color-sand: #F1E8D8;        /* price block, image placeholder */
+  --color-peach: #E8A383;       /* only figures you can trust: prices, 36, 28, 70 % */
+  --color-muted: #4E5D56;       /* secondary text on light */
+  --color-muted-dark: #B9C7BF;  /* secondary text on pine */
+  --color-line: #D8D0C2;        /* decorative rules */
+  --color-line-dark: rgb(255 249 239 / 0.16);
+  --color-shadow: rgb(14 44 36 / 0.10);
+
+  /* Base names used by global.css */
+  --color-bg: var(--color-cream);
+  --color-text: var(--color-pine);
+  --color-accent: var(--color-peach);
+  --color-focus: var(--color-pine);
+
+  /* Type — Commissioner 600/700 display, Wix Madefor Text 400/600 body. */
+  --font-display: "Commissioner", "Lari", "Commissioner Fallback", system-ui, sans-serif;
+  --font-body: "Wix Madefor Text", "Lari", "Wix Madefor Fallback", system-ui, sans-serif;
+  --step-h1: clamp(2.125rem, 1.35rem + 3.3vw, 4.25rem);
+  --step-h2: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
+  --step-figure: clamp(1.5rem, 1.32rem + 0.75vw, 2rem);
+  --step-h3: clamp(1.25rem, 1.2rem + 0.2vw, 1.375rem);
+  --step-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+  --step-small: 0.875rem;
+  --lh-tight: 1.06;
+  --lh-head: 1.1;
+  --lh-body: 1.55;
+
+  /* Space — rhythm of 8. Breakpoints: 768px (md), 1024px (lg), 1280px (xl). */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --section-y: clamp(4.5rem, 3rem + 6.4vw, 8rem);
+  --gap: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
+  --space: clamp(1rem, 0.4rem + 2.5vw, 2.5rem);
+  --container: 1360px;
+  --header-h: 64px;
+  --bar-h: 72px;
+
+  /* Shape */
+  --radius: 6px;
+  --radius-tag: 4px;
+  --tap: 48px;
+
+  /* Motion — transform / opacity / clip-path only. */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+}
+@media (min-width: 1024px) { :root { --header-h: 72px; --bar-h: 0px; } }

@@ -1,0 +1,59 @@
+---
+// Footer on deep pine: logo, contacts, maps, socials, future pages as FutureLink. No giant wordmark.
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { PHONE_DISPLAY, TEL, WA_GENERAL, MAPS, SOCIALS, FUTURE_NOTE } from "../data/site";
+
+const pages = ["Проєкти й ціни", "Матеріали", "Виробництво", "Відгуки", "Онлайн-розрахунок"];
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <Logo tone="light" />
+      <p>Меблі на замовлення в Тбілісі та Батумі</p>
+    </div>
+    <div class="footer__col">
+      <h2 class="footer__h">Зв’язок</h2>
+      <ul>
+        <li><a href={TEL}>{PHONE_DISPLAY}</a></li>
+        <li><a href={WA_GENERAL} target="_blank" rel="noopener">WhatsApp</a></li>
+        <li data-rec="W-R002,M-R002"><a href={SOCIALS.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li data-rec="W-R002,M-R002"><a href={SOCIALS.facebook} target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="footer__h">Виробництво</h2>
+      <p>Батумі, вул. Михаїла Лермонтова, 133</p>
+      <ul>
+        <li><a href={MAPS.google} target="_blank" rel="noopener">Google Maps</a></li>
+        <li><a href={MAPS.yandex} target="_blank" rel="noopener">Яндекс Карти</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="footer__h">Сторінки</h2>
+      <ul>
+        {pages.map((p) => <li><FutureLink note={FUTURE_NOTE}>{p}</FutureLink></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© 2026 NOVA mebel</p>
+    <FutureLink note={FUTURE_NOTE}>Політика конфіденційності</FutureLink>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--color-pine-deep); color: var(--color-cream); padding: var(--space-6) 0 var(--space-4); --color-focus: var(--color-peach); border-top: 1px solid var(--color-line-dark); }
+  .footer__grid { display: grid; gap: var(--space-4); }
+  .footer__brand p { margin: var(--space-2) 0 0; color: var(--color-muted-dark); max-width: 28ch; }
+  .footer__h { margin: 0 0 var(--space-1); font: 600 var(--step-small)/1.3 var(--font-body); color: var(--color-muted-dark); }
+  .footer__col p { margin: 0 0 .25rem; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; }
+  .footer a, .footer :global(.future-link) { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .footer a:hover { text-decoration: underline; text-underline-offset: .3em; }
+  .footer :global(.future-link) { color: var(--color-muted-dark); }
+  .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--color-line-dark); font-size: var(--step-small); color: var(--color-muted-dark); }
+  .footer__bottom p { margin: 0; }
+  @media (min-width: 768px) { .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .footer__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); } .footer__brand { grid-column: span 4; } .footer__col { grid-column: span 2; } .footer__col:nth-child(2) { grid-column: 6 / span 2; } .footer__col:last-child { grid-column: 11 / span 2; } .footer__col:nth-child(3) { grid-column: 8 / span 3; } }
+</style>

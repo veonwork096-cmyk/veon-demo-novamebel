@@ -1,0 +1,96 @@
+---
+// #production — «Виробництво в Батумі»: HOMAG photo (W-R007, W-I008), facts W-F005, materials W-F006, warranty W-F001.
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import homag from "../assets/projects/concept-production-workshop-800.webp";
+import surfaces from "../assets/projects/materials-home-surfaces.webp";
+import hinge from "../assets/projects/materials-home-hinge.webp";
+import { FUTURE_NOTE, NBSP } from "../data/site";
+
+const facts = [
+  { t: "Свердління на HOMAG", d: "Усе свердління — автоматично за проєктом." },
+  { t: "Кріплення корпусу", d: "Збираємо корпус на Minifix і євровінт (конфірмат)." },
+  { t: "Контроль кожної деталі", d: "Перевіряємо кожну деталь на дефекти." },
+  { t: "Єврозапил стільниці", d: "З’єднуємо стільницю в куті без накладної планки." },
+];
+---
+<section id="production" class="production" aria-labelledby="production-title">
+  <div class="container prod">
+    <div class="prod__photo" data-rec="W-R007">
+      <Picture
+        src={homag}
+        formats={["avif", "webp"]} fallbackFormat="webp"
+        widths={[400, 600, 800]}
+        sizes="(min-width: 1024px) 520px, 100vw"
+        alt="Верстат HOMAG на виробництві NOVA mebel у Батумі"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="prod__main">
+      <h2 id="production-title" class="h2">Виробництво в Батумі</h2>
+      <p class="prod__lead">Виготовляємо меблі на обладнанні HOMAG. Встановлюємо в Тбілісі та Батумі.</p>
+      <dl class="prod__facts">
+        {facts.map((f) => <div><dt>{f.t}</dt><dd>{f.d}</dd></div>)}
+      </dl>
+      <p class="warranty"><span class="warranty__fig">36{NBSP}місяців</span><span class="warranty__text">гарантії, умови фіксуємо в договорі</span></p>
+    </div>
+
+    <div class="mat">
+      <figure class="mat__item">
+        <Picture src={surfaces} formats={["avif", "webp"]} fallbackFormat="webp" widths={[240, 340, 680]} sizes="(min-width: 1024px) 200px, 40vw" alt="Зразки меблевих плит із деревними й однотонними покриттями" loading="lazy" />
+        <figcaption>
+          <h3>Плити й фасади</h3>
+          <p>Корпус — ЛДСП, фасади — ЛДСП або МДФ. EGGER, Kronospan, ORMA, Yıldız Entegre, AGT, Cleaf, Kastamonu, Pfleiderer та інші.</p>
+        </figcaption>
+      </figure>
+      <figure class="mat__item">
+        <Picture src={hinge} formats={["avif", "webp"]} fallbackFormat="webp" widths={[240, 340, 680]} sizes="(min-width: 1024px) 200px, 40vw" alt="Петля Blum усередині шафи крупним планом" loading="lazy" />
+        <figcaption>
+          <h3>Фурнітура</h3>
+          <p>Петлі відчиняють дверцята, напрямні висувають шухляди: Blum, GTV, Starax, Çemobsan.</p>
+        </figcaption>
+      </figure>
+      <FutureLink note={FUTURE_NOTE} class="mat__more">Матеріали й фурнітура</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .production { background: var(--color-pine-deep); color: var(--color-cream); padding-block: var(--section-y); --color-focus: var(--color-peach); }
+  .prod { display: grid; gap: var(--space-5); }
+  .prod__photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: var(--color-pine); }
+  .prod__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+  .prod__main { display: grid; gap: var(--space-3); align-content: start; }
+  .prod__main .h2 { margin: 0; }
+  .prod__lead { margin: 0; font-size: var(--step-h3); line-height: 1.4; max-width: 30ch; }
+  .prod__facts { margin: 0; display: grid; gap: var(--space-3); }
+  .prod__facts div { padding-top: var(--space-2); border-top: 1px solid var(--color-line-dark); }
+  .prod__facts dt { font-weight: 600; }
+  .prod__facts dd { margin: .25rem 0 0; color: var(--color-muted-dark); }
+  .warranty { margin: var(--space-2) 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem var(--space-2); }
+  .warranty__fig { font: 700 var(--step-h2)/1 var(--font-display); letter-spacing: -0.02em; color: var(--color-peach); font-variation-settings: "FLAR" 30; }
+  .warranty__text { font-size: var(--step-body); color: var(--color-cream); }
+
+  .mat { display: grid; gap: var(--space-4); }
+  .mat__item { margin: 0; display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-2); align-items: start; }
+  .mat__item :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-tag); }
+  .mat__item h3 { margin: 0 0 .25rem; font: 600 var(--step-h3)/1.25 var(--font-body); }
+  .mat__item p { margin: 0; color: var(--color-muted-dark); }
+  .mat :global(.mat__more) { justify-self: start; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: .3em; text-decoration-color: var(--color-muted-dark); }
+
+  @media (min-width: 768px) {
+    .prod__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+    .mat { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+    .mat :global(.mat__more) { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .prod { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--space-6); }
+    .prod__photo { grid-column: 1 / span 5; }
+    .prod__main { grid-column: 7 / -1; align-self: center; }
+    .mat { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); padding-top: var(--space-4); border-top: 1px solid var(--color-line-dark); }
+    .mat__item { grid-column: span 5; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-3); }
+    .mat__item:nth-child(2) { grid-column: 7 / span 5; }
+    .mat :global(.mat__more) { grid-column: 1 / -1; }
+  }
+</style>

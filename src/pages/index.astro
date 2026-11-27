@@ -1,0 +1,53 @@
+---
+// NOVA mebel — homepage (design/concept.md, ux/demo-home.md). Blocks: top, projects, price, process, production, contacts.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Projects from "../components/Projects.astro";
+import PriceNote from "../components/PriceNote.astro";
+import Process from "../components/Process.astro";
+import Production from "../components/Production.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { MAPS, SOCIALS } from "../data/site";
+import fontDisplay from "../assets/fonts/commissioner-cyrillic-flar-normal.woff2?url";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "NOVA mebel",
+  telephone: "+995500102897",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Михаїла Лермонтова, 133",
+    addressLocality: "Батумі",
+    addressCountry: "GE",
+  },
+  areaServed: ["Тбілісі", "Батумі"],
+  sameAs: [MAPS.google, MAPS.yandex, SOCIALS.instagram, SOCIALS.facebook],
+};
+---
+<Base
+  lang="uk"
+  title="Меблі на замовлення в Тбілісі та Батумі — NOVA mebel"
+  description="Кухні, шафи, гардеробні й передпокої за вашими розмірами. Ціни реальних проєктів від 1 600 ₾, гарантія 36 місяців, виготовлення до 28 робочих днів."
+>
+  <Fragment slot="head">
+    <link rel="preload" href={fontDisplay} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#143C32" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Projects />
+  <PriceNote />
+  <Process />
+  <Production />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <MobileBar />
+  </Fragment>
+</Base>

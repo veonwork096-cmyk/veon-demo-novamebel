@@ -1,0 +1,12 @@
+/* NOVA mebel — page-level styles shared by the blocks (tokens only). */
+body { font-size: var(--step-body); line-height: var(--lh-body); font-feature-settings: "kern"; padding-bottom: var(--bar-h); }
+.h2 { font: 700 var(--step-h2)/var(--lh-head) var(--font-display); letter-spacing: -0.02em; margin: 0; max-width: 20ch; }
+::selection { background: var(--color-peach); color: var(--color-pine); }
+.skip-link { background: var(--color-pine); color: var(--color-cream); border-radius: var(--radius); font-weight: 600; }
+
+/* FutureLink in NOVA style: quiet, with the note on hover/focus. */
+.future-link { cursor: help; text-decoration: underline dotted; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.future-link__note[aria-hidden="true"] { background: var(--color-pine); color: var(--color-cream); font-family: var(--font-body); font-weight: 600; border-radius: var(--radius-tag); }
+.production .future-link__note[aria-hidden="true"], .footer .future-link__note[aria-hidden="true"] { background: var(--color-cream); color: var(--color-pine); }
+html { overflow-x: clip; scrollbar-color: var(--color-pine) var(--color-sand); }
+body { overflow-x: clip; }
